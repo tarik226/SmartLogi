@@ -28,13 +28,7 @@ class Zone(Base):
         index=True
     )
 
-    # Relationships
-    # colis: Mapped[list["Colis"]] = relationship(
-    #     "Colis",
-    #     back_populates="zone"
-    # )
+    colis: Mapped[list["Colis"]] = relationship(back_populates="zone")
 
-    # livreurs: Mapped[list["Livreur"]] = relationship(
-    #     "Livreur",
-    #     back_populates="zone"
-    # )
+    livreurs : Mapped[list["Livreur"]] = relationship("Livreur",back_populates="zone")
+

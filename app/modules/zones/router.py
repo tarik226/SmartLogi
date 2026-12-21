@@ -12,6 +12,8 @@ from app.modules.zones.schemas import (
     ZoneUpdate,
     ZoneResponse,
 )
+
+from app.modules.zones.service import ZoneService
 from app.modules.zones.service_impl import ZoneServiceImpl
 from app.modules.zones.dependencies import get_zone_service
 
@@ -30,7 +32,7 @@ router = APIRouter(
 )
 def create_zone(
     data: ZoneCreate,
-    service: ZoneServiceImpl = Depends(get_zone_service)
+    service: ZoneService = Depends(get_zone_service)
 ):
     return service.create_zone(data)
 
