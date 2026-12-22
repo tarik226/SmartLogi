@@ -12,15 +12,19 @@ from app.modules.zones.schemas import (
     ZoneUpdate,
     ZoneResponse,
 )
+from app.core.Enums import UserRole
+from app.modules.auth.dependencies import require_roles
 
 from app.modules.zones.service import ZoneService
 from app.modules.zones.service_impl import ZoneServiceImpl
 from app.modules.zones.dependencies import get_zone_service
+from app.modules.auth.dependencies import get_current_user
 
 
 router = APIRouter(
     prefix="/zones",
-    tags=["Zones"]
+    tags=["Zones"],
+    dependencies=[Depends(get_current_user)]
 )
 
 
@@ -41,7 +45,12 @@ def create_zone(
 @router.get(
     "/",
     response_model=list[ZoneResponse],
-    status_code=status.HTTP_200_OK
+    status_code=status.HTTP_200_OK,
+    dependencies=[
+        Depends(require_roles(
+            UserRole.CLIENT
+        ))
+    ]
 )
 def get_zones(
     skip: int = Query(default=0, ge=0),

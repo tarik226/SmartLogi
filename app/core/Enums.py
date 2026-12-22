@@ -1,4 +1,5 @@
 from enum import Enum as PyEnum
+import enum
 
 
 class Statut(PyEnum):
@@ -13,3 +14,8 @@ class Priorite(PyEnum):
     BASSE = 'basse'
     NORMALE = 'normale'
     HAUTE = 'haute'
+
+class UserRole(str, enum.Enum):
+    CLIENT = "client"
+    LIVREUR = "livreur"
+    GESTIONNAIRE = "gestionnaire"

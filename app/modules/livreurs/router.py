@@ -4,9 +4,10 @@ from fastapi import APIRouter,Depends,Query,Response,status
 from app.modules.livreurs.schemas import LivreurCreate,LivreurUpdate,LivreurResponse
 from app.modules.livreurs.service_impl import LivreurServiceImpl
 from app.modules.livreurs.dependencies import get_livreur_service
+from app.modules.auth.dependencies import get_current_user
 
 
-router = APIRouter(prefix="/livreurs",tags=["Livreurs"])
+router = APIRouter(prefix="/livreurs",tags=["Livreurs"],dependencies=[Depends(get_current_user)])
 
 
 # CREATE

@@ -8,11 +8,13 @@ from app.modules.expediteurs.schemas import (
 )
 from app.modules.expediteurs.service_impl import ClientExpediteurServiceImpl
 from app.modules.expediteurs.dependencies import get_client_service
+from app.modules.auth.dependencies import get_current_user
 
 
 router = APIRouter(
     prefix="/clients",
-    tags=["Clients Expediteurs"]
+    tags=["Clients Expediteurs"],
+    dependencies=[Depends(get_current_user)]
 )
 
 

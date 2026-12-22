@@ -8,18 +8,27 @@ from app.modules.destinataires.schemas import (
 )
 from app.modules.destinataires.service_impl import DestinataireServiceImpl
 from app.modules.destinataires.dependencies import get_destinataire_service
+from app.modules.auth.dependencies import get_current_user
+from app.core.Enums import UserRole
+from app.modules.auth.dependencies import require_roles
 
 
 router = APIRouter(
     prefix="/destinataires",
-    tags=["Destinataires"]
+    tags=["Destinataires"],
+    dependencies=[Depends(get_current_user)]
 )
 
 
 @router.post(
     "/",
     response_model=DestinataireResponse,
-    status_code=status.HTTP_201_CREATED
+    status_code=status.HTTP_201_CREATED,
+    dependencies=[
+        Depends(require_roles(
+            UserRole.CLIENT
+        ))
+    ]
 )
 def create_destinataire(
     data: DestinataireCreate,

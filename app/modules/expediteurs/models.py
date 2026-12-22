@@ -21,3 +21,9 @@ class ClientExpediteur(Base):
     adresse: Mapped[str] = mapped_column(String(255),nullable=False)
 
     colis : Mapped[list["Colis"]] = relationship("Colis",back_populates="expediteur")
+
+    user: Mapped["User | None"] = relationship(
+    "User",
+    back_populates="client_expediteur",
+    uselist=False
+)

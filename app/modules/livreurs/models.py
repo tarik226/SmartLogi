@@ -37,3 +37,9 @@ class Livreur(Base):
         "Zone",
         back_populates="livreurs"
     )
+
+    user: Mapped["User | None"] = relationship(
+    "User",
+    back_populates="livreur",
+    uselist=False
+)

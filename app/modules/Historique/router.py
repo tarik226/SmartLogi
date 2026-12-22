@@ -1,20 +1,15 @@
 
 from fastapi import APIRouter, Depends, status
 
-from app.modules.Historique.schemas import (
-    HistoriqueLivraisonCreate,
-    HistoriqueLivraisonResponse
-)
-from app.modules.Historique.dependencies import (
-    get_historique_service
-)
-from app.modules.Historique.service_impl import (
-    HistoriqueLivraisonServiceImpl
-)
+from app.modules.Historique.schemas import HistoriqueLivraisonCreate,HistoriqueLivraisonResponse
 
+from app.modules.Historique.dependencies import get_historique_service
+from app.modules.Historique.service_impl import HistoriqueLivraisonServiceImpl
+from app.modules.auth.dependencies import get_current_user
 
 router = APIRouter(
-    tags=["Historique Livraison"]
+    tags=["Historique Livraison"],
+    dependencies=[Depends(get_current_user)]
 )
 
 
