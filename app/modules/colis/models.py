@@ -42,6 +42,13 @@ class Colis(Base):
     livreur : Mapped["Livreur | None"] = relationship(back_populates='colis')
     livreur_id : Mapped[int | None] = mapped_column(ForeignKey("livreurs.id"),nullable=True)
 
+    historique_livraison: Mapped[list["Historique"]] = relationship(
+        "HistoriqueLivraison",
+        back_populates="colis",
+        cascade="all, delete-orphan",
+        overlaps="historique"
+    )
+
 
 
 
